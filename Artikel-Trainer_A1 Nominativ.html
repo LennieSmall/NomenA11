@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel-Trainer A1 – Beste Freunde PLUS A1.1</title>
+  <!-- Google Font: Nunito für freundliche, gut lesbare A1-Typografie -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            der: { DEFAULT: '#2563EB', light: '#EFF6FF', border: '#BFDBFE', dark: '#1D4ED8' },
+            die: { DEFAULT: '#E11D48', light: '#FFF1F2', border: '#FECDD3', dark: '#BE123C' },
+            das: { DEFAULT: '#059669', light: '#ECFDF5', border: '#A7F3D0', dark: '#047857' },
+            indef: { DEFAULT: '#4F46E5', light: '#EEF2FF', border: '#C7D2FE', dark: '#4338CA' },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 23, 42, 0.10)',
+            card: '0 4px 20px -4px rgba(15, 23, 42, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Sanfte Einblend-Animation für Fragen & Feedback */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+    /* Button-Feedback beim Antippen */
+    .btn-press {
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-press:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    /* Schöne Scrollbars für Modals */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ======================= KOPFZEILE ======================= -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo / Zurück zum Start -->
+      <button id="btn-home" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-rose-500 to-emerald-500 flex items-center justify-center text-white font-black text-lg shadow-sm group-hover:scale-105 transition-transform">
+          A1
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight">Artikel-Trainer A1</div>
+          <div class="text-xs font-semibold text-slate-500 hidden sm:block">Beste Freunde PLUS A1.1 · S. 67–73</div>
+        </div>
+      </button>
+
+      <!-- Rechte Aktionen: Grammatik-Tipp & Wortliste -->
+      <div class="flex items-center gap-2">
+        <button id="btn-open-grammar" type="button" class="min-h-[40px] px-3 sm:px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5 btn-press">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <span>Grammatik-Tipp</span>
+        </button>
+        <button id="btn-open-wordlist" type="button" class="min-h-[40px] px-3 sm:px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5 btn-press">
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+          </svg>
+          <span>Wortliste</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= HAUPTBEREICH ======================= -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ======== VIEW 1: STARTBILDSCHIRM ======== -->
+    <section id="view-start" class="animate-fade-up space-y-6">
+      <!-- Begrüßungs-Banner -->
+      <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-card border border-slate-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Hallo! Übe die Artikel im Satz.</h1>
+            <p class="mt-1.5 text-slate-600 text-sm sm:text-base font-medium">
+              Wähle eine Stufe aus. Alle 84 Nomen und 35 Adjektive kommen direkt aus deinem Deutschbuch
+              <span class="font-bold text-slate-800">Beste Freunde PLUS A1.1</span>.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2.5 py-1 rounded-lg bg-der-light text-der font-extrabold text-xs border border-der-border">der</span>
+            <span class="px-2.5 py-1 rounded-lg bg-die-light text-die font-extrabold text-xs border border-die-border">die</span>
+            <span class="px-2.5 py-1 rounded-lg bg-das-light text-das font-extrabold text-xs border border-das-border">das</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter- & Rundenlängen-Einstellungen -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Rundenlänge -->
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Rundenlänge</div>
+            <div id="length-chips" class="flex flex-wrap gap-2">
+              <!-- Per JS befüllt -->
+            </div>
+          </div>
+          <!-- Lektion-Filter -->
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Lektion-Filter</div>
+            <div id="group-chips" class="flex flex-wrap gap-2">
+              <!-- Per JS befüllt -->
+            </div>
+          </div>
+        </div>
+        <!-- Dynamische Verfügbarkeits-Info -->
+        <div id="filter-summary" class="text-xs sm:text-sm font-semibold text-slate-500 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+          <!-- Per JS aktualisiert -->
+        </div>
+      </div>
+
+      <!-- 4 Schwierigkeitsgrade als große Karten -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Stufe 1 -->
+        <button data-level="1" type="button" class="level-card group text-left bg-white rounded-2xl p-5 sm:p-6 shadow-card border-2 border-transparent hover:border-blue-300 hover:shadow-soft transition-all btn-press flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-black text-xl border border-blue-100">1</span>
+              <span id="badge-progress-1" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Noch nicht geübt</span>
+            </div>
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900 group-hover:text-blue-700 transition-colors">Bestimmter Artikel</h2>
+              <p class="text-sm font-semibold text-slate-500 mt-0.5">Wähle <span class="text-der font-bold">der</span>, <span class="text-die font-bold">die</span> oder <span class="text-das font-bold">das</span>.</p>
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-100">
+              „Hier ist <span class="text-der font-extrabold">der</span> Apfel.“
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+            <span id="count-level-1">84 Wörter</span>
+            <span class="text-blue-600 group-hover:translate-x-1 transition-transform">Starten →</span>
+          </div>
+        </button>
+
+        <!-- Stufe 2 -->
+        <button data-level="2" type="button" class="level-card group text-left bg-white rounded-2xl p-5 sm:p-6 shadow-card border-2 border-transparent hover:border-rose-300 hover:shadow-soft transition-all btn-press flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-xl border border-rose-100">2</span>
+              <span id="badge-progress-2" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Noch nicht geübt</span>
+            </div>
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900 group-hover:text-rose-700 transition-colors">der / die / das + Adjektiv</h2>
+              <p class="text-sm font-semibold text-slate-500 mt-0.5">Bestimmter Artikel und Adjektivendung.</p>
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-100">
+              „<span class="text-das font-extrabold">Das schöne</span> Kind lacht viel.“
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+            <span id="count-level-2">84 Wörter</span>
+            <span class="text-rose-600 group-hover:translate-x-1 transition-transform">Starten →</span>
+          </div>
+        </button>
+
+        <!-- Stufe 3 -->
+        <button data-level="3" type="button" class="level-card group text-left bg-white rounded-2xl p-5 sm:p-6 shadow-card border-2 border-transparent hover:border-indigo-300 hover:shadow-soft transition-all btn-press flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-xl border border-indigo-100">3</span>
+              <span id="badge-progress-3" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Noch nicht geübt</span>
+            </div>
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors">Unbestimmter Artikel</h2>
+              <p class="text-sm font-semibold text-slate-500 mt-0.5">Wähle <span class="text-indef font-bold">ein</span> oder <span class="text-indef font-bold">eine</span>.</p>
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-100">
+              „Das ist <span class="text-indef font-extrabold">ein</span> Apfel!“
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+            <span id="count-level-3">78 Wörter</span>
+            <span class="text-indigo-600 group-hover:translate-x-1 transition-transform">Starten →</span>
+          </div>
+        </button>
+
+        <!-- Stufe 4 -->
+        <button data-level="4" type="button" class="level-card group text-left bg-white rounded-2xl p-5 sm:p-6 shadow-card border-2 border-transparent hover:border-emerald-300 hover:shadow-soft transition-all btn-press flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-xl border border-emerald-100">4</span>
+              <span id="badge-progress-4" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Noch nicht geübt</span>
+            </div>
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors">ein / eine + Adjektiv</h2>
+              <p class="text-sm font-semibold text-slate-500 mt-0.5">Unbestimmter Artikel und Adjektivendung.</p>
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-100">
+              „Das ist <span class="text-das font-extrabold">ein schönes</span> Kind.“
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+            <span id="count-level-4">78 Wörter</span>
+            <span class="text-emerald-600 group-hover:translate-x-1 transition-transform">Starten →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======== VIEW 2: SPIEL- / ÜBUNGSBILDSCHIRM ======== -->
+    <section id="view-quiz" class="hidden animate-fade-up space-y-5">
+      <!-- Obere Fortschrittsleiste -->
+      <div class="flex items-center justify-between gap-3">
+        <button id="btn-quit" type="button" class="min-h-[42px] px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 font-bold text-sm border border-slate-200 btn-press flex items-center gap-1.5">
+          ← Start
+        </button>
+        <div class="flex-1 max-w-xs sm:max-w-sm">
+          <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 mb-1">
+            <span id="quiz-level-label">Stufe 1</span>
+            <span id="quiz-progress-text">1 / 10</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-extrabold text-slate-700" title="Punkte">
+            ⭐ <span id="quiz-score">0</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-extrabold text-amber-700 hidden sm:block" title="Aktuelle Serie">
+            🔥 <span id="quiz-streak">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hauptkarte für die Frage -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-soft border border-slate-100 space-y-6">
+        <!-- Lektion-Info & Tipp-Button -->
+        <div class="flex items-center justify-between gap-3">
+          <span id="quiz-word-ref" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500">
+            Lektion 8 1a
+          </span>
+          <button id="btn-tip" type="button" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 font-bold text-xs sm:text-sm btn-press flex items-center gap-1.5">
+            💡 Tipp
+          </button>
+        </div>
+
+        <!-- Aufklappbare Tipp-Box -->
+        <div id="tip-box" class="hidden rounded-xl bg-amber-50/90 border border-amber-200 px-4 py-3 text-sm font-semibold text-amber-900">
+          <!-- Per JS befüllt -->
+        </div>
+
+        <!-- Satz mit Lücke(n) -->
+        <div class="text-center py-2 sm:py-4">
+          <p id="quiz-sentence" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 leading-relaxed tracking-tight">
+            <!-- Per JS befüllt -->
+          </p>
+        </div>
+
+        <!-- Antwort-Buttons: Zeile 1 (Artikel) -->
+        <div class="space-y-4">
+          <div id="article-buttons" class="grid grid-cols-3 gap-3 sm:gap-4">
+            <!-- Per JS befüllt -->
+          </div>
+
+          <!-- Antwort-Buttons: Zeile 2 (Adjektiv, nur bei Stufe 2 & 4) -->
+          <div id="adj-section" class="hidden space-y-2.5 pt-2 border-t border-slate-100">
+            <div class="text-center text-sm font-bold text-slate-600">
+              Wähle die richtige Form von: <span id="adj-base-label" class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-900 font-extrabold">schön</span>
+            </div>
+            <div id="adj-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+              <!-- Per JS befüllt -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Prüfen-Button (nur Stufe 2 & 4, vor dem Auswerten) -->
+        <div id="check-row" class="hidden pt-2 flex justify-center">
+          <button id="btn-check" type="button" disabled class="min-h-[54px] px-10 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-extrabold text-base sm:text-lg shadow-sm btn-press w-full sm:w-auto">
+            Prüfen
+          </button>
+        </div>
+
+        <!-- Feedback-Bereich (erscheint nach Auswertung) -->
+        <div id="feedback-box" class="hidden animate-fade-up rounded-2xl p-5 sm:p-6 border space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span id="feedback-icon" class="text-2xl">✅</span>
+              <div>
+                <div id="feedback-title" class="font-black text-lg sm:text-xl leading-tight">Richtig!</div>
+                <div id="feedback-subtitle" class="text-xs sm:text-sm font-bold opacity-85"></div>
+              </div>
+            </div>
+            <!-- Vorlesen-Button -->
+            <button id="btn-speak" type="button" class="min-h-[44px] px-4 py-2 rounded-xl bg-white/90 hover:bg-white text-slate-800 border border-slate-200/80 font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm btn-press shrink-0">
+              <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+              </svg>
+              <span>Anhören</span>
+            </button>
+          </div>
+
+          <!-- Vollständiger Satz farbig hervorgehoben -->
+          <div id="feedback-sentence" class="bg-white/95 rounded-xl p-4 text-lg sm:text-xl font-extrabold text-slate-800 border border-slate-200/60">
+            <!-- Per JS befüllt -->
+          </div>
+
+          <!-- Grammatik-Erklärung & Wortinfo -->
+          <div class="space-y-1.5 text-sm font-semibold text-slate-700">
+            <div id="feedback-rule"></div>
+            <div id="feedback-meta" class="text-xs sm:text-sm text-slate-500 font-bold"></div>
+          </div>
+
+          <!-- Weiter-Button -->
+          <div class="pt-1 flex justify-end">
+            <button id="btn-next" type="button" class="min-h-[52px] px-8 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base shadow-sm btn-press w-full sm:w-auto">
+              Weiter →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kurzer Tastatur-Hinweis für Desktop/Smartboard -->
+      <div class="hidden sm:flex items-center justify-center gap-4 text-xs font-bold text-slate-400">
+        <span>Tastatur: <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">1</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">2</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">3</kbd> Artikel</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">Enter</kbd> Prüfen / Weiter</span>
+      </div>
+    </section>
+
+    <!-- ======== VIEW 3: RUNDEN-AUSWERTUNG ======== -->
+    <section id="view-summary" class="hidden animate-fade-up space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-soft border border-slate-100 text-center space-y-4">
+        <div id="summary-emoji" class="text-5xl">🎉</div>
+        <h2 id="summary-title" class="text-2xl sm:text-3xl font-black text-slate-900">Super gemacht!</h2>
+        <p id="summary-subtitle" class="text-sm sm:text-base font-semibold text-slate-500">Stufe 1 · Bestimmter Artikel</p>
+
+        <!-- Kennzahlen -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto pt-2">
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
+            <div id="summary-score" class="text-2xl sm:text-3xl font-black text-slate-900">0/0</div>
+            <div class="text-xs font-bold text-slate-500 mt-0.5">Richtig</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
+            <div id="summary-percent" class="text-2xl sm:text-3xl font-black text-blue-600">0%</div>
+            <div class="text-xs font-bold text-slate-500 mt-0.5">Trefferquote</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-3.5">
+            <div id="summary-streak" class="text-2xl sm:text-3xl font-black text-amber-600">0</div>
+            <div class="text-xs font-bold text-amber-700 mt-0.5">Längste Serie</div>
+          </div>
+        </div>
+
+        <!-- Aktions-Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+          <button id="btn-retry-errors" type="button" class="hidden min-h-[52px] px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm sm:text-base btn-press">
+            Fehler wiederholen
+          </button>
+          <button id="btn-play-again" type="button" class="min-h-[52px] px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base btn-press">
+            Nochmal spielen
+          </button>
+          <button id="btn-change-level" type="button" class="min-h-[52px] px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm sm:text-base btn-press">
+            Stufe wechseln
+          </button>
+        </div>
+      </div>
+
+      <!-- Liste aller Wörter der Runde -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100 space-y-4">
+        <h3 class="font-extrabold text-slate-900 text-lg">Alle Wörter dieser Runde</h3>
+        <div id="summary-list" class="divide-y divide-slate-100">
+          <!-- Per JS befüllt -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================= MODAL: GRAMMATIK-TIPP ======================= -->
+  <div id="modal-grammar" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-xl font-black text-slate-900">Grammatik-Tipp (Nominativ)</h3>
+        <button data-close="modal-grammar" type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-black flex items-center justify-center btn-press">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto custom-scroll space-y-5">
+        <p class="text-sm font-semibold text-slate-600">
+          Merke dir die Farben für die drei Genus-Gruppen:
+          <span class="px-2 py-0.5 rounded bg-der-light text-der font-bold">der = maskulin</span>
+          <span class="px-2 py-0.5 rounded bg-die-light text-die font-bold">die = feminin</span>
+          <span class="px-2 py-0.5 rounded bg-das-light text-das font-bold">das = neutrum</span>
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b-2 border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 pr-3">Stufe</th>
+                <th class="py-2.5 px-3 text-der">der (maskulin)</th>
+                <th class="py-2.5 px-3 text-die">die (feminin)</th>
+                <th class="py-2.5 pl-3 text-das">das (neutrum)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 font-semibold">
+              <tr>
+                <td class="py-3 pr-3 text-slate-500 font-bold">1 · Bestimmt</td>
+                <td class="py-3 px-3"><span class="text-der font-extrabold">der</span> Apfel</td>
+                <td class="py-3 px-3"><span class="text-die font-extrabold">die</span> Lampe</td>
+                <td class="py-3 pl-3"><span class="text-das font-extrabold">das</span> Kind</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-3 text-slate-500 font-bold">2 · + Adjektiv</td>
+                <td class="py-3 px-3"><span class="text-der font-extrabold">der rote</span> Apfel</td>
+                <td class="py-3 px-3"><span class="text-die font-extrabold">die neue</span> Lampe</td>
+                <td class="py-3 pl-3"><span class="text-das font-extrabold">das schöne</span> Kind</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-3 text-slate-500 font-bold">3 · Unbestimmt</td>
+                <td class="py-3 px-3"><span class="text-der font-extrabold">ein</span> Apfel</td>
+                <td class="py-3 px-3"><span class="text-die font-extrabold">eine</span> Lampe</td>
+                <td class="py-3 pl-3"><span class="text-das font-extrabold">ein</span> Kind</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-3 text-slate-500 font-bold">4 · + Adjektiv</td>
+                <td class="py-3 px-3"><span class="text-der font-extrabold">ein roter</span> Apfel</td>
+                <td class="py-3 px-3"><span class="text-die font-extrabold">eine neue</span> Lampe</td>
+                <td class="py-3 pl-3"><span class="text-das font-extrabold">ein schönes</span> Kind</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+            <div class="font-extrabold text-blue-900 mb-1">Stufe 2: Immer <span class="underline">-e</span></div>
+            <p class="text-blue-800 font-semibold">Nach <strong>der / die / das</strong> im Nominativ endet das Adjektiv <strong>immer auf -e</strong>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <div class="font-extrabold text-emerald-900 mb-1">Stufe 4: Genus zeigen!</div>
+            <p class="text-emerald-800 font-semibold">Nach <strong>ein / eine</strong> zeigt das Adjektiv das Genus: <strong>-er</strong> (der), <strong>-e</strong> (die), <strong>-es</strong> (das).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= MODAL: WORTLISTE ======================= -->
+  <div id="modal-wordlist" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-xl font-black text-slate-900">Wortliste (84 Nomen)</h3>
+          <p class="text-xs font-semibold text-slate-500">Beste Freunde PLUS A1.1 · S. 67–73</p>
+        </div>
+        <button data-close="modal-wordlist" type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-black flex items-center justify-center btn-press">✕</button>
+      </div>
+      <!-- Suche & Artikel-Filter -->
+      <div class="px-6 py-3 bg-slate-50 border-b border-slate-100 flex flex-col sm:flex-row gap-3">
+        <input id="wl-search" type="search" placeholder="Wort, Plural oder Adjektiv suchen..." class="flex-1 min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <div id="wl-filters" class="flex items-center gap-1.5 shrink-0">
+          <button data-wl-art="all" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white btn-press">Alle</button>
+          <button data-wl-art="der" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-der btn-press">der</button>
+          <button data-wl-art="die" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-die btn-press">die</button>
+          <button data-wl-art="das" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-das btn-press">das</button>
+        </div>
+      </div>
+      <div class="overflow-y-auto custom-scroll flex-1">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead class="sticky top-0 bg-white border-b border-slate-200 text-xs uppercase tracking-wider text-slate-400">
+            <tr>
+              <th class="py-2.5 pl-6 pr-2">Artikel</th>
+              <th class="py-2.5 px-2">Nomen</th>
+              <th class="py-2.5 px-2 hidden sm:table-cell">Plural</th>
+              <th class="py-2.5 px-2">Adjektiv</th>
+              <th class="py-2.5 pl-2 pr-6 text-right">Buch</th>
+            </tr>
+          </thead>
+          <tbody id="wl-tbody" class="divide-y divide-slate-100 font-semibold">
+            <!-- Per JS befüllt -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= JAVASCRIPT LOGIK ======================= -->
+  <script>
+    // Exakte Wortliste aus "Beste Freunde PLUS A1.1" (S. 67–73) – 84 Nomen
+    const WORDS = [
+      // --- MASKULIN (der) ---
+      { word: "Abend", art: "der", pl: "die Abende", ref: "Start 6a", group: "start", adj: "schön", indefOk: true, sDef: "Wie ist {ART} {ADJ} Abend heute?", sIndef: "Heute ist {ART} {ADJ} Abend!" },
+      { word: "Apfel", art: "der", pl: "die Äpfel", ref: "8 1a", group: "7-9", adj: "rot", indefOk: true, sDef: "Hier ist {ART} {ADJ} Apfel. Er schmeckt gut.", sIndef: "Schau mal, das ist {ART} {ADJ} Apfel!" },
+      { word: "Baum", art: "der", pl: "die Bäume", ref: "Fk 3 1a", group: "fk", adj: "alt", indefOk: true, sDef: "Wo ist {ART} {ADJ} Baum? Er wächst hier.", sIndef: "Da wächst {ART} {ADJ} Baum." },
+      { word: "Berg", art: "der", pl: "die Berge", ref: "Fk 1 1", group: "fk", adj: "wunderschön", indefOk: true, sDef: "{ART} {ADJ} Berg ist in der Schweiz.", sIndef: "Das ist {ART} {ADJ} Berg in Österreich." },
+      { word: "Bleistift", art: "der", pl: "die Bleistifte", ref: "5 7a", group: "4-6", adj: "blau", indefOk: true, sDef: "Hier ist {ART} {ADJ} Bleistift für dich.", sIndef: "Hier ist {ART} {ADJ} Bleistift für dich." },
+      { word: "Bruder", art: "der", pl: "die Brüder", ref: "Einstieg 1", group: "start", adj: "cool", indefOk: true, sDef: "{ART} {ADJ} Bruder kommt heute.", sIndef: "Das ist {ART} {ADJ} Bruder!" },
+      { word: "Computer", art: "der", pl: "die Computer", ref: "Einstieg 2", group: "start", adj: "neu", indefOk: true, sDef: "Hier steht {ART} {ADJ} Computer.", sIndef: "Das ist {ART} {ADJ} Computer." },
+      { word: "Film", art: "der", pl: "die Filme", ref: "5 2a", group: "4-6", adj: "interessant", indefOk: true, sDef: "{ART} {ADJ} Film ist wirklich cool!", sIndef: "Das ist {ART} {ADJ} Film." },
+      { word: "Fisch", art: "der", pl: "die Fische", ref: "9 2a", group: "7-9", adj: "gesund", indefOk: true, sDef: "{ART} {ADJ} Fisch schmeckt super.", sIndef: "Das ist {ART} {ADJ} Fisch." },
+      { word: "Freund", art: "der", pl: "die Freunde", ref: "3 1a", group: "1-3", adj: "gut", indefOk: true, sDef: "{ART} {ADJ} Freund wohnt hier.", sIndef: "Das ist {ART} {ADJ} Freund aus Spanien." },
+      { word: "Füller", art: "der", pl: "die Füller", ref: "5 7a", group: "4-6", adj: "schwarz", indefOk: true, sDef: "Wo ist {ART} {ADJ} Füller?", sIndef: "Hier ist {ART} {ADJ} Füller." },
+      { word: "Fußball", art: "der", pl: "die Fußbälle", ref: "Einstieg 1", group: "start", adj: "weiß", indefOk: true, sDef: "Da ist {ART} {ADJ} Fußball!", sIndef: "Das ist {ART} {ADJ} Fußball." },
+      { word: "Hamburger", art: "der", pl: "die Hamburger", ref: "Projekt 3 1", group: "fk", adj: "ungesund", indefOk: true, sDef: "{ART} {ADJ} Hamburger kostet vier Euro.", sIndef: "Das ist {ART} {ADJ} Hamburger." },
+      { word: "Job", art: "der", pl: "die Jobs", ref: "5 5a", group: "4-6", adj: "anstrengend", indefOk: true, sDef: "{ART} {ADJ} Job macht auch Spaß.", sIndef: "Das ist {ART} {ADJ} Job." },
+      { word: "Junge", art: "der", pl: "die Jungen", ref: "1 2a", group: "1-3", adj: "intelligent", indefOk: true, sDef: "{ART} {ADJ} Junge spielt Fußball.", sIndef: "Da kommt {ART} {ADJ} Junge." },
+      { word: "Kaffee", art: "der", pl: "die Kaffees", ref: "8 1a", group: "7-9", adj: "warm", indefOk: true, sDef: "{ART} {ADJ} Kaffee schmeckt gut.", sIndef: "Hier ist {ART} {ADJ} Kaffee für dich." },
+      { word: "Koch", art: "der", pl: "die Köche", ref: "7 5", group: "7-9", adj: "fantastisch", indefOk: true, sDef: "{ART} {ADJ} Koch kocht heute Abend.", sIndef: "Er ist {ART} {ADJ} Koch." },
+      { word: "Kuchen", art: "der", pl: "die Kuchen", ref: "9 2a", group: "7-9", adj: "süß", indefOk: true, sDef: "{ART} {ADJ} Kuchen schmeckt wirklich gut!", sIndef: "Das ist {ART} {ADJ} Kuchen." },
+      { word: "Kuli", art: "der", pl: "die Kulis", ref: "5 7a", group: "4-6", adj: "grün", indefOk: true, sDef: "Wo ist {ART} {ADJ} Kuli?", sIndef: "Hier ist {ART} {ADJ} Kuli." },
+      { word: "Lehrer", art: "der", pl: "die Lehrer", ref: "7 5", group: "7-9", adj: "cool", indefOk: true, sDef: "{ART} {ADJ} Lehrer kommt aus Deutschland.", sIndef: "Er ist {ART} {ADJ} Lehrer." },
+      { word: "Mann", art: "der", pl: "die Männer", ref: "5 2a", group: "4-6", adj: "alt", indefOk: true, sDef: "{ART} {ADJ} Mann wohnt hier.", sIndef: "Da steht {ART} {ADJ} Mann." },
+      { word: "Rucksack", art: "der", pl: "die Rucksäcke", ref: "1 5a", group: "1-3", adj: "braun", indefOk: true, sDef: "{ART} {ADJ} Rucksack steht hier.", sIndef: "Das ist {ART} {ADJ} Rucksack." },
+      { word: "Salat", art: "der", pl: "die Salate", ref: "9 5b", group: "7-9", adj: "gesund", indefOk: true, sDef: "{ART} {ADJ} Salat kostet fünf Euro.", sIndef: "Hier ist {ART} {ADJ} Salat." },
+      { word: "Sessel", art: "der", pl: "die Sessel", ref: "1 2a", group: "1-3", adj: "grau", indefOk: true, sDef: "{ART} {ADJ} Sessel steht hier.", sIndef: "Das ist {ART} {ADJ} Sessel." },
+      { word: "Tag", art: "der", pl: "die Tage", ref: "Start 6a", group: "start", adj: "schön", indefOk: true, sDef: "Wie ist {ART} {ADJ} Tag heute?", sIndef: "Heute ist {ART} {ADJ} Tag!" },
+      { word: "Tisch", art: "der", pl: "die Tische", ref: "3 5", group: "1-3", adj: "klein", indefOk: true, sDef: "{ART} {ADJ} Tisch steht in der Schule.", sIndef: "Das ist {ART} {ADJ} Tisch." },
+      { word: "Reis", art: "der", pl: "nur Singular", ref: "9 2a", group: "7-9", adj: "warm", indefOk: false, sDef: "{ART} {ADJ} Reis schmeckt sehr gut." },
+      { word: "Sport", art: "der", pl: "nur Singular", ref: "Einstieg 1", group: "start", adj: "cool", indefOk: false, sDef: "{ART} {ADJ} Sport macht viel Spaß!" },
+
+      // --- FEMININ (die) ---
+      { word: "Ananas", art: "die", pl: "die Ananas", ref: "3 1a", group: "1-3", adj: "süß", indefOk: true, sDef: "{ART} {ADJ} Ananas schmeckt super!", sIndef: "Das ist {ART} {ADJ} Ananas." },
+      { word: "Antwort", art: "die", pl: "die Antworten", ref: "2 13", group: "1-3", adj: "richtig", indefOk: true, sDef: "Hier steht {ART} {ADJ} Antwort.", sIndef: "Das ist {ART} {ADJ} Antwort." },
+      { word: "Aufgabe", art: "die", pl: "die Aufgaben", ref: "2 10b", group: "1-3", adj: "einfach", indefOk: true, sDef: "Hier steht {ART} {ADJ} Aufgabe.", sIndef: "Das ist {ART} {ADJ} Aufgabe." },
+      { word: "Banane", art: "die", pl: "die Bananen", ref: "8 4a", group: "7-9", adj: "gelb", indefOk: true, sDef: "{ART} {ADJ} Banane schmeckt gut.", sIndef: "Hier ist {ART} {ADJ} Banane für dich." },
+      { word: "Cola", art: "die", pl: "die Colas", ref: "8 1a", group: "7-9", adj: "kalt", indefOk: true, sDef: "{ART} {ADJ} Cola kostet zwei Euro.", sIndef: "Hier ist {ART} {ADJ} Cola." },
+      { word: "Cousine", art: "die", pl: "die Cousinen", ref: "7 2a", group: "7-9", adj: "blond", indefOk: true, sDef: "{ART} {ADJ} Cousine wohnt in Schweden.", sIndef: "Das ist {ART} {ADJ} Cousine aus Schweden." },
+      { word: "DVD", art: "die", pl: "die DVDs", ref: "6 2a", group: "4-6", adj: "neu", indefOk: true, sDef: "Wo ist {ART} {ADJ} DVD?", sIndef: "Das ist {ART} {ADJ} DVD." },
+      { word: "E-Mail", art: "die", pl: "die E-Mails", ref: "Fk 1 1", group: "fk", adj: "neu", indefOk: true, sDef: "Da ist {ART} {ADJ} E-Mail!", sIndef: "Hier ist {ART} {ADJ} E-Mail." },
+      { word: "Familie", art: "die", pl: "die Familien", ref: "7 3a", group: "7-9", adj: "normal", indefOk: true, sDef: "{ART} {ADJ} Familie wohnt in Deutschland.", sIndef: "Das ist {ART} {ADJ} Familie." },
+      { word: "Flasche", art: "die", pl: "die Flaschen", ref: "8 9b", group: "7-9", adj: "voll", indefOk: true, sDef: "Wo ist {ART} {ADJ} Flasche?", sIndef: "Hier steht {ART} {ADJ} Flasche." },
+      { word: "Frau", art: "die", pl: "die Frauen", ref: "5 2a", group: "4-6", adj: "intelligent", indefOk: true, sDef: "{ART} {ADJ} Frau kommt aus England.", sIndef: "Da kommt {ART} {ADJ} Frau." },
+      { word: "Freundin", art: "die", pl: "die Freundinnen", ref: "3 1a", group: "1-3", adj: "lustig", indefOk: true, sDef: "{ART} {ADJ} Freundin lacht gern.", sIndef: "Das ist {ART} {ADJ} Freundin." },
+      { word: "Gitarre", art: "die", pl: "die Gitarren", ref: "1 2a", group: "1-3", adj: "braun", indefOk: true, sDef: "{ART} {ADJ} Gitarre steht hier.", sIndef: "Das ist {ART} {ADJ} Gitarre." },
+      { word: "Halle", art: "die", pl: "die Hallen", ref: "7 10", group: "7-9", adj: "modern", indefOk: true, sDef: "{ART} {ADJ} Halle ist noch frei.", sIndef: "Das ist {ART} {ADJ} Halle." },
+      { word: "Hausaufgabe", art: "die", pl: "die Hausaufgaben", ref: "Fk 2 2", group: "fk", adj: "langweilig", indefOk: true, sDef: "{ART} {ADJ} Hausaufgabe nervt heute.", sIndef: "Das ist {ART} {ADJ} Hausaufgabe." },
+      { word: "Kartoffel", art: "die", pl: "die Kartoffeln", ref: "9 5b", group: "7-9", adj: "klein", indefOk: true, sDef: "{ART} {ADJ} Kartoffel schmeckt gut.", sIndef: "Hier ist {ART} {ADJ} Kartoffel." },
+      { word: "Lampe", art: "die", pl: "die Lampen", ref: "1 2a", group: "1-3", adj: "gelb", indefOk: true, sDef: "{ART} {ADJ} Lampe steht hier.", sIndef: "Das ist {ART} {ADJ} Lampe." },
+      { word: "Limonade", art: "die", pl: "die Limonaden", ref: "8 4a", group: "7-9", adj: "kalt", indefOk: true, sDef: "{ART} {ADJ} Limonade schmeckt super!", sIndef: "Hier ist {ART} {ADJ} Limonade." },
+      { word: "Marmelade", art: "die", pl: "die Marmeladen", ref: "9 2a", group: "7-9", adj: "rot", indefOk: true, sDef: "{ART} {ADJ} Marmelade ist echt süß.", sIndef: "Das ist {ART} {ADJ} Marmelade." },
+      { word: "Orange", art: "die", pl: "die Orangen", ref: "8 1a", group: "7-9", adj: "süß", indefOk: true, sDef: "{ART} {ADJ} Orange schmeckt fantastisch!", sIndef: "Hier ist {ART} {ADJ} Orange." },
+      { word: "Pizza", art: "die", pl: "die Pizzas", ref: "Film 2 3", group: "fk", adj: "fantastisch", indefOk: true, sDef: "{ART} {ADJ} Pizza kostet acht Euro.", sIndef: "Das ist {ART} {ADJ} Pizza!" },
+      { word: "Schere", art: "die", pl: "die Scheren", ref: "5 7a", group: "4-6", adj: "neu", indefOk: true, sDef: "Wo ist {ART} {ADJ} Schere?", sIndef: "Hier ist {ART} {ADJ} Schere." },
+      { word: "Schule", art: "die", pl: "die Schulen", ref: "Einstieg 1", group: "start", adj: "modern", indefOk: true, sDef: "Wo ist {ART} {ADJ} Schule?", sIndef: "Das ist {ART} {ADJ} Schule." },
+      { word: "Stadt", art: "die", pl: "die Städte", ref: "Projekt 1 2a", group: "fk", adj: "wunderschön", indefOk: true, sDef: "{ART} {ADJ} Stadt ist in Spanien.", sIndef: "Das ist {ART} {ADJ} Stadt." },
+      { word: "Tasche", art: "die", pl: "die Taschen", ref: "1 5a", group: "1-3", adj: "schwarz", indefOk: true, sDef: "{ART} {ADJ} Tasche steht da.", sIndef: "Das ist {ART} {ADJ} Tasche." },
+      { word: "Uhr", art: "die", pl: "die Uhren", ref: "5 5a", group: "4-6", adj: "alt", indefOk: true, sDef: "{ART} {ADJ} Uhr kostet zwanzig Euro.", sIndef: "Das ist {ART} {ADJ} Uhr." },
+      { word: "Milch", art: "die", pl: "nur Singular", ref: "8 1a", group: "7-9", adj: "warm", indefOk: false, sDef: "{ART} {ADJ} Milch schmeckt gut." },
+      { word: "Musik", art: "die", pl: "nur Singular", ref: "Einstieg 1", group: "start", adj: "cool", indefOk: false, sDef: "{ART} {ADJ} Musik ist wirklich toll!" },
+
+      // --- NEUTRUM (das) ---
+      { word: "Auge", art: "das", pl: "die Augen", ref: "Einstieg 1", group: "start", adj: "braun", indefOk: true, sDef: "{ART} {ADJ} Auge ist schön.", sIndef: "Das ist {ART} {ADJ} Auge." },
+      { word: "Beispiel", art: "das", pl: "die Beispiele", ref: "Fk Laura 1", group: "fk", adj: "gut", indefOk: true, sDef: "{ART} {ADJ} Beispiel ist ganz klar.", sIndef: "Das ist {ART} {ADJ} Beispiel." },
+      { word: "Bild", art: "das", pl: "die Bilder", ref: "Fk 1 1", group: "fk", adj: "schön", indefOk: true, sDef: "{ART} {ADJ} Bild ist echt toll!", sIndef: "Das ist {ART} {ADJ} Bild." },
+      { word: "Brot", art: "das", pl: "die Brote", ref: "9 2a", group: "7-9", adj: "warm", indefOk: true, sDef: "{ART} {ADJ} Brot schmeckt gut.", sIndef: "Hier ist {ART} {ADJ} Brot." },
+      { word: "Brötchen", art: "das", pl: "die Brötchen", ref: "9 2a", group: "7-9", adj: "klein", indefOk: true, sDef: "{ART} {ADJ} Brötchen schmeckt super.", sIndef: "Hier ist {ART} {ADJ} Brötchen." },
+      { word: "Buch", art: "das", pl: "die Bücher", ref: "8 13a", group: "7-9", adj: "interessant", indefOk: true, sDef: "{ART} {ADJ} Buch ist wirklich super!", sIndef: "Das ist {ART} {ADJ} Buch." },
+      { word: "Computerspiel", art: "das", pl: "die Computerspiele", ref: "6 12b", group: "4-6", adj: "cool", indefOk: true, sDef: "{ART} {ADJ} Computerspiel macht Spaß.", sIndef: "Das ist {ART} {ADJ} Computerspiel." },
+      { word: "Fahrrad", art: "das", pl: "die Fahrräder", ref: "1 5a", group: "1-3", adj: "rot", indefOk: true, sDef: "{ART} {ADJ} Fahrrad steht hier.", sIndef: "Das ist {ART} {ADJ} Fahrrad." },
+      { word: "Flugzeug", art: "das", pl: "die Flugzeuge", ref: "5 2a", group: "4-6", adj: "weiß", indefOk: true, sDef: "{ART} {ADJ} Flugzeug fliegt bald!", sIndef: "Da fliegt {ART} {ADJ} Flugzeug." },
+      { word: "Foto", art: "das", pl: "die Fotos", ref: "1 5a", group: "1-3", adj: "verrückt", indefOk: true, sDef: "{ART} {ADJ} Foto ist echt lustig!", sIndef: "Das ist {ART} {ADJ} Foto." },
+      { word: "Glas", art: "das", pl: "die Gläser", ref: "8 4b", group: "7-9", adj: "voll", indefOk: true, sDef: "{ART} {ADJ} Glas steht hier.", sIndef: "Hier steht {ART} {ADJ} Glas." },
+      { word: "Handy", art: "das", pl: "die Handys", ref: "Film 2 3", group: "fk", adj: "neu", indefOk: true, sDef: "Wo ist {ART} {ADJ} Handy?", sIndef: "Das ist {ART} {ADJ} Handy." },
+      { word: "Heft", art: "das", pl: "die Hefte", ref: "5 7a", group: "4-6", adj: "blau", indefOk: true, sDef: "Wo ist {ART} {ADJ} Heft?", sIndef: "Hier ist {ART} {ADJ} Heft." },
+      { word: "Hobby", art: "das", pl: "die Hobbys", ref: "Einstieg 1", group: "start", adj: "toll", indefOk: true, sDef: "{ART} {ADJ} Hobby macht viel Spaß!", sIndef: "Das ist {ART} {ADJ} Hobby." },
+      { word: "Jahr", art: "das", pl: "die Jahre", ref: "4 7", group: "4-6", adj: "schön", indefOk: true, sDef: "{ART} {ADJ} Jahr geht bald zu Ende.", sIndef: "Das ist {ART} {ADJ} Jahr." },
+      { word: "Kind", art: "das", pl: "die Kinder", ref: "Fk 3 1a", group: "fk", adj: "schön", indefOk: true, sDef: "{ART} {ADJ} Kind lacht viel.", sIndef: "Das ist {ART} {ADJ} Kind." },
+      { word: "Kino", art: "das", pl: "die Kinos", ref: "8 12", group: "7-9", adj: "modern", indefOk: true, sDef: "Wo ist {ART} {ADJ} Kino?", sIndef: "Da ist {ART} {ADJ} Kino." },
+      { word: "Lied", art: "das", pl: "die Lieder", ref: "3 6a", group: "1-3", adj: "lustig", indefOk: true, sDef: "{ART} {ADJ} Lied ist wirklich cool!", sIndef: "Das ist {ART} {ADJ} Lied." },
+      { word: "Lineal", art: "das", pl: "die Lineale", ref: "5 7a", group: "4-6", adj: "grün", indefOk: true, sDef: "Wo ist {ART} {ADJ} Lineal?", sIndef: "Hier ist {ART} {ADJ} Lineal." },
+      { word: "Mädchen", art: "das", pl: "die Mädchen", ref: "1 5a", group: "1-3", adj: "intelligent", indefOk: true, sDef: "{ART} {ADJ} Mädchen spielt Tennis.", sIndef: "Da kommt {ART} {ADJ} Mädchen." },
+      { word: "Schiff", art: "das", pl: "die Schiffe", ref: "5 2a", group: "4-6", adj: "alt", indefOk: true, sDef: "{ART} {ADJ} Schiff fährt heute.", sIndef: "Schau mal, da fährt {ART} {ADJ} Schiff!" },
+      { word: "Schloss", art: "das", pl: "die Schlösser", ref: "Fk 1 1", group: "fk", adj: "wunderschön", indefOk: true, sDef: "{ART} {ADJ} Schloss steht in Österreich.", sIndef: "Das ist {ART} {ADJ} Schloss." },
+      { word: "Schnitzel", art: "das", pl: "die Schnitzel", ref: "Film 3 1b", group: "fk", adj: "fantastisch", indefOk: true, sDef: "{ART} {ADJ} Schnitzel schmeckt super.", sIndef: "Hier ist {ART} {ADJ} Schnitzel." },
+      { word: "Spiel", art: "das", pl: "die Spiele", ref: "6 10a", group: "4-6", adj: "langweilig", indefOk: true, sDef: "{ART} {ADJ} Spiel nervt wirklich.", sIndef: "Das ist {ART} {ADJ} Spiel." },
+      { word: "T-Shirt", art: "das", pl: "die T-Shirts", ref: "1 5a", group: "1-3", adj: "nass", indefOk: true, sDef: "Wo ist {ART} {ADJ} T-Shirt?", sIndef: "Das ist {ART} {ADJ} T-Shirt." },
+      { word: "Zimmer", art: "das", pl: "die Zimmer", ref: "9 7a", group: "7-9", adj: "klein", indefOk: true, sDef: "{ART} {ADJ} Zimmer ist schön.", sIndef: "Das ist {ART} {ADJ} Zimmer." },
+      { word: "Wasser", art: "das", pl: "nur Singular", ref: "7 1b", group: "7-9", adj: "kalt", indefOk: false, sDef: "{ART} {ADJ} Wasser schmeckt gut." },
+      { word: "Obst", art: "das", pl: "nur Singular", ref: "9 2a", group: "7-9", adj: "gesund", indefOk: false, sDef: "{ART} {ADJ} Obst schmeckt fantastisch!" }
+    ];
+
+    const LEVEL_META = {
+      1: { title: "Bestimmter Artikel", short: "der / die / das", hasAdj: false, isIndef: false },
+      2: { title: "der / die / das + Adjektiv", short: "Bestimmt + Adjektiv", hasAdj: true, isIndef: false },
+      3: { title: "Unbestimmter Artikel", short: "ein / eine", hasAdj: false, isIndef: true },
+      4: { title: "ein / eine + Adjektiv", short: "Unbestimmt + Adjektiv", hasAdj: true, isIndef: true },
+    };
+
+    const GROUPS = [
+      { id: "all", label: "Alle" },
+      { id: "start", label: "Start & Einstieg" },
+      { id: "1-3", label: "Lektion 1–3" },
+      { id: "4-6", label: "Lektion 4–6" },
+      { id: "7-9", label: "Lektion 7–9" },
+      { id: "fk", label: "Fokus & Projekt" },
+    ];
+
+    const LENGTHS = [
+      { id: 10, label: "10" },
+      { id: 15, label: "15" },
+      { id: 20, label: "20" },
+      { id: 0, label: "Alle" },
+    ];
+
+    // App-Zustand
+    const state = {
+      roundLength: 10,
+      groupFilter: "all",
+      level: 1,
+      queue: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      results: [],
+      selectedArt: null,
+      selectedAdj: null,
+      answered: false,
+      currentCorrectSentence: "",
+      progress: { 1: null, 2: null, 3: null, 4: null },
+      wlArtFilter: "all",
+    };
+
+    // Hilfsfunktionen
+    function capitalize(str) {
+      if (!str) return "";
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getGenusLabel(art) {
+      if (art === "der") return "Maskulin";
+      if (art === "die") return "Feminin";
+      return "Neutrum";
+    }
+
+    function getArtColorClasses(art) {
+      if (art === "der") return { text: "text-der", bg: "bg-der-light", border: "border-der-border", solid: "bg-der" };
+      if (art === "die") return { text: "text-die", bg: "bg-die-light", border: "border-die-border", solid: "bg-die" };
+      return { text: "text-das", bg: "bg-das-light", border: "border-das-border", solid: "bg-das" };
+    }
+
+    function getCorrectIndef(art) {
+      return art === "die" ? "eine" : "ein";
+    }
+
+    function getCorrectAdj(item, level) {
+      if (level === 2) return item.adj + "e";
+      if (item.art === "der") return item.adj + "er";
+      if (item.art === "die") return item.adj + "e";
+      return item.adj + "es";
+    }
+
+    function getFilteredPool(level) {
+      return WORDS.filter((w) => {
+        if (state.groupFilter !== "all" && w.group !== state.groupFilter) return false;
+        if ((level === 3 || level === 4) && !w.indefOk) return false;
+        return true;
+      });
+    }
+
+    function formatSentenceTemplate(item, level) {
+      return (level === 3 || level === 4) ? item.sIndef : item.sDef;
+    }
+
+    function buildPlainSentence(item, level, artVal, adjVal) {
+      const tpl = formatSentenceTemplate(item, level);
+      const isStart = tpl.trim().startsWith("{ART}");
+      const artOut = isStart ? capitalize(artVal) : artVal;
+      if (level === 1 || level === 3) {
+        return tpl.replace("{ART} {ADJ} ", artOut + " ").replace("{ART} {ADJ}", artOut);
+      }
+      return tpl.replace("{ART}", artOut).replace("{ADJ}", adjVal);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Ansichten umschalten
+    function showView(viewId) {
+      ["view-start", "view-quiz", "view-summary"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Startbildschirm rendern
+    function renderStart() {
+      // Rundenlänge-Chips
+      const lenContainer = document.getElementById("length-chips");
+      lenContainer.innerHTML = LENGTHS.map((l) => {
+        const active = state.roundLength === l.id;
+        return `<button data-length="${l.id}" type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-sm font-extrabold border btn-press ${
+          active
+            ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+            : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
+        }">${l.label}</button>`;
+      }).join("");
+
+      lenContainer.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.roundLength = Number(btn.dataset.length);
+          renderStart();
+        });
+      });
+
+      // Gruppen-Chips
+      const grpContainer = document.getElementById("group-chips");
+      grpContainer.innerHTML = GROUPS.map((g) => {
+        const active = state.groupFilter === g.id;
+        return `<button data-group="${g.id}" type="button" class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border btn-press ${
+          active
+            ? "bg-blue-600 text-white border-blue-600 shadow-sm"
+            : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
+        }">${g.label}</button>`;
+      }).join("");
+
+      grpContainer.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.groupFilter = btn.dataset.group;
+          renderStart();
+        });
+      });
+
+      // Dynamische Zähler
+      const defCount = getFilteredPool(1).length;
+      const indefCount = getFilteredPool(3).length;
+      document.getElementById("count-level-1").textContent = `${defCount} Wörter`;
+      document.getElementById("count-level-2").textContent = `${defCount} Wörter`;
+      document.getElementById("count-level-3").textContent = `${indefCount} Wörter`;
+      document.getElementById("count-level-4").textContent = `${indefCount} Wörter`;
+
+      const groupLabel = GROUPS.find((g) => g.id === state.groupFilter)?.label || "Alle";
+      document.getElementById("filter-summary").innerHTML = `
+        <span>Filter: <strong class="text-slate-800">${groupLabel}</strong></span>
+        <span>·</span>
+        <span>Stufe 1/2: <strong class="text-slate-800">${defCount}</strong> Nomen</span>
+        <span>·</span>
+        <span>Stufe 3/4: <strong class="text-slate-800">${indefCount}</strong> Nomen (ohne „nur Singular“)</span>
+      `;
+
+      // Fortschritts-Badges
+      [1, 2, 3, 4].forEach((lvl) => {
+        const el = document.getElementById(`badge-progress-${lvl}`);
+        const prog = state.progress[lvl];
+        if (!prog) {
+          el.textContent = "Noch nicht geübt";
+          el.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500";
+        } else {
+          el.textContent = `Letzte Runde: ${prog}%`;
+          el.className = prog >= 80
+            ? "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700"
+            : "text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700";
+        }
+      });
+    }
+
+    // Runde starten
+    function startRound(level, customQueue = null) {
+      state.level = level;
+      const pool = customQueue ? customQueue.slice() : shuffle(getFilteredPool(level));
+      const limit = (!customQueue && state.roundLength > 0) ? Math.min(state.roundLength, pool.length) : pool.length;
+      state.queue = pool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.results = [];
+      showView("view-quiz");
+      renderQuestion();
+    }
+
+    // Aktuelle Frage rendern
+    function renderQuestion() {
+      const item = state.queue[state.index];
+      const meta = LEVEL_META[state.level];
+      state.selectedArt = null;
+      state.selectedAdj = null;
+      state.answered = false;
+
+      // Kopfdaten
+      document.getElementById("quiz-level-label").textContent = `Stufe ${state.level} · ${meta.short}`;
+      document.getElementById("quiz-progress-text").textContent = `${state.index + 1} / ${state.queue.length}`;
+      const pct = Math.round(((state.index + 1) / state.queue.length) * 100);
+      document.getElementById("quiz-progress-bar").style.width = `${pct}%`;
+      document.getElementById("quiz-score").textContent = state.score;
+      document.getElementById("quiz-streak").textContent = state.streak;
+      document.getElementById("quiz-word-ref").textContent = `Lektion ${item.ref}`;
+
+      // Tipp & Feedback zurücksetzen
+      document.getElementById("tip-box").classList.add("hidden");
+      document.getElementById("feedback-box").classList.add("hidden");
+
+      // Satz mit Lücken anzeigen
+      updateSentencePreview();
+
+      // Artikel-Buttons
+      const artContainer = document.getElementById("article-buttons");
+      if (meta.isIndef) {
+        artContainer.className = "grid grid-cols-2 gap-3 sm:gap-4 max-w-md mx-auto";
+        artContainer.innerHTML = ["ein", "eine"].map((opt, idx) => `
+          <button data-art="${opt}" type="button" class="art-btn min-h-[58px] px-5 py-3 rounded-2xl border-2 border-indef-border bg-indef-light hover:bg-indigo-100 text-indef font-black text-xl sm:text-2xl shadow-sm btn-press flex items-center justify-center gap-2">
+            <span>${opt}</span>
+            <span class="hidden sm:inline-block text-xs font-bold opacity-50">[${idx + 1}]</span>
+          </button>
+        `).join("");
+      } else {
+        artContainer.className = "grid grid-cols-3 gap-3 sm:gap-4";
+        const defs = [
+          { val: "der", cls: "border-der-border bg-der-light hover:bg-blue-100 text-der" },
+          { val: "die", cls: "border-die-border bg-die-light hover:bg-rose-100 text-die" },
+          { val: "das", cls: "border-das-border bg-das-light hover:bg-emerald-100 text-das" },
+        ];
+        artContainer.innerHTML = defs.map((d, idx) => `
+          <button data-art="${d.val}" type="button" class="art-btn min-h-[58px] px-4 py-3 rounded-2xl border-2 ${d.cls} font-black text-xl sm:text-2xl shadow-sm btn-press flex items-center justify-center gap-2">
+            <span>${d.val}</span>
+            <span class="hidden sm:inline-block text-xs font-bold opacity-50">[${idx + 1}]</span>
+          </button>
+        `).join("");
+      }
+
+      artContainer.querySelectorAll(".art-btn").forEach((btn) => {
+        btn.addEventListener("click", () => handleArticleSelect(btn.dataset.art));
+      });
+
+      // Adjektiv-Sektion (nur Stufe 2 & 4)
+      const adjSection = document.getElementById("adj-section");
+      const checkRow = document.getElementById("check-row");
+      if (meta.hasAdj) {
+        adjSection.classList.remove("hidden");
+        checkRow.classList.remove("hidden");
+        document.getElementById("adj-base-label").textContent = item.adj;
+        const adjOptions = [item.adj, item.adj + "er", item.adj + "e", item.adj + "es"];
+        const adjContainer = document.getElementById("adj-buttons");
+        adjContainer.innerHTML = adjOptions.map((form) => `
+          <button data-adj="${form}" type="button" class="adj-btn min-h-[52px] px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-base sm:text-lg btn-press">
+            ${form}
+          </button>
+        `).join("");
+        adjContainer.querySelectorAll(".adj-btn").forEach((btn) => {
+          btn.addEventListener("click", () => handleAdjSelect(btn.dataset.adj));
+        });
+        updateCheckButton();
+      } else {
+        adjSection.classList.add("hidden");
+        checkRow.classList.add("hidden");
+      }
+    }
+
+    // Live-Vorschau des Satzes mit Lücken
+    function updateSentencePreview() {
+      const item = state.queue[state.index];
+      const tpl = formatSentenceTemplate(item, state.level);
+      const isStart = tpl.trim().startsWith("{ART}");
+
+      const artSlot = state.selectedArt
+        ? `<span class="inline-block px-2.5 py-0.5 rounded-lg bg-slate-900 text-white mx-0.5">${isStart ? capitalize(state.selectedArt) : state.selectedArt}</span>`
+        : `<span class="inline-block px-4 py-0.5 rounded-lg bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 mx-0.5">___</span>`;
+
+      let html = "";
+      if (state.level === 1 || state.level === 3) {
+        html = tpl
+          .replace("{ART} {ADJ} ", artSlot + " ")
+          .replace("{ART} {ADJ}", artSlot);
+      } else {
+        const adjSlot = state.selectedAdj
+          ? `<span class="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white mx-0.5">${state.selectedAdj}</span>`
+          : `<span class="inline-block px-4 py-0.5 rounded-lg bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 mx-0.5">___</span>`;
+        html = tpl.replace("{ART}", artSlot).replace("{ADJ}", adjSlot);
+      }
+      document.getElementById("quiz-sentence").innerHTML = html;
+    }
+
+    function handleArticleSelect(art) {
+      if (state.answered) return;
+      state.selectedArt = art;
+
+      // Visuelle Markierung
+      document.querySelectorAll(".art-btn").forEach((btn) => {
+        const isSel = btn.dataset.art === art;
+        if (isSel) {
+          btn.classList.add("ring-4", "ring-slate-900/20", "scale-[1.02]");
+        } else {
+          btn.classList.remove("ring-4", "ring-slate-900/20", "scale-[1.02]");
+        }
+      });
+
+      updateSentencePreview();
+
+      if (state.level === 1 || state.level === 3) {
+        evaluateAnswer();
+      } else {
+        updateCheckButton();
+      }
+    }
+
+    function handleAdjSelect(adjForm) {
+      if (state.answered) return;
+      state.selectedAdj = adjForm;
+
+      document.querySelectorAll(".adj-btn").forEach((btn) => {
+        const isSel = btn.dataset.adj === adjForm;
+        btn.className = isSel
+          ? "adj-btn min-h-[52px] px-3 py-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white font-extrabold text-base sm:text-lg btn-press shadow-sm"
+          : "adj-btn min-h-[52px] px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-base sm:text-lg btn-press";
+      });
+
+      updateSentencePreview();
+      updateCheckButton();
+    }
+
+    function updateCheckButton() {
+      const btn = document.getElementById("btn-check");
+      btn.disabled = !(state.selectedArt && state.selectedAdj);
+    }
+
+    // Antwort auswerten
+    function evaluateAnswer() {
+      if (state.answered) return;
+      state.answered = true;
+
+      const item = state.queue[state.index];
+      const meta = LEVEL_META[state.level];
+      const correctArt = meta.isIndef ? getCorrectIndef(item.art) : item.art;
+      const correctAdj = meta.hasAdj ? getCorrectAdj(item, state.level) : null;
+
+      const artOk = state.selectedArt === correctArt;
+      const adjOk = meta.hasAdj ? state.selectedAdj === correctAdj : true;
+      const allOk = artOk && adjOk;
+
+      // Punkte & Serie
+      if (allOk) {
+        state.score++;
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+      document.getElementById("quiz-score").textContent = state.score;
+      document.getElementById("quiz-streak").textContent = state.streak;
+
+      // Ergebnis speichern
+      const fullPlain = buildPlainSentence(item, state.level, correctArt, correctAdj);
+      state.currentCorrectSentence = fullPlain;
+      state.results.push({
+        item,
+        artOk,
+        adjOk,
+        allOk,
+        correctArt,
+        correctAdj,
+        chosenArt: state.selectedArt,
+        chosenAdj: state.selectedAdj,
+        sentence: fullPlain,
+      });
+
+      // Buttons sperren & einfärben
+      document.querySelectorAll(".art-btn").forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.remove("ring-4", "ring-slate-900/20", "scale-[1.02]");
+        const val = btn.dataset.art;
+        if (val === correctArt) {
+          btn.className = "art-btn min-h-[58px] px-4 py-3 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white font-black text-xl sm:text-2xl shadow-sm flex items-center justify-center gap-2";
+        } else if (val === state.selectedArt && !artOk) {
+          btn.className = "art-btn min-h-[58px] px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-500 text-white font-black text-xl sm:text-2xl shadow-sm flex items-center justify-center gap-2";
+        } else {
+          btn.classList.add("opacity-40");
+        }
+      });
+
+      if (meta.hasAdj) {
+        document.querySelectorAll(".adj-btn").forEach((btn) => {
+          btn.disabled = true;
+          const val = btn.dataset.adj;
+          if (val === correctAdj) {
+            btn.className = "adj-btn min-h-[52px] px-3 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-base sm:text-lg shadow-sm";
+          } else if (val === state.selectedAdj && !adjOk) {
+            btn.className = "adj-btn min-h-[52px] px-3 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-500 text-white font-extrabold text-base sm:text-lg shadow-sm";
+          } else {
+            btn.className = "adj-btn min-h-[52px] px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-400 font-extrabold text-base sm:text-lg opacity-60";
+          }
+        });
+        document.getElementById("check-row").classList.add("hidden");
+      }
+
+      // Feedback-Box stylen
+      const fb = document.getElementById("feedback-box");
+      const fbIcon = document.getElementById("feedback-icon");
+      const fbTitle = document.getElementById("feedback-title");
+      const fbSub = document.getElementById("feedback-subtitle");
+
+      fb.classList.remove("hidden");
+      if (allOk) {
+        fb.className = "animate-fade-up rounded-2xl p-5 sm:p-6 border bg-emerald-50 border-emerald-200 space-y-4";
+        fbIcon.textContent = "🎉";
+        fbTitle.textContent = "Richtig!";
+        fbTitle.className = "font-black text-lg sm:text-xl leading-tight text-emerald-900";
+        fbSub.textContent = "Sehr gut gemacht!";
+      } else if (meta.hasAdj && (artOk || adjOk)) {
+        fb.className = "animate-fade-up rounded-2xl p-5 sm:p-6 border bg-amber-50 border-amber-200 space-y-4";
+        fbIcon.textContent = "👍";
+        fbTitle.textContent = "Fast richtig!";
+        fbTitle.className = "font-black text-lg sm:text-xl leading-tight text-amber-900";
+        fbSub.textContent = artOk ? "Der Artikel stimmt, schau noch mal auf die Adjektivendung." : "Die Adjektivendung stimmt, schau noch mal auf den Artikel.";
+      } else {
+        fb.className = "animate-fade-up rounded-2xl p-5 sm:p-6 border bg-rose-50 border-rose-200 space-y-4";
+        fbIcon.textContent = "💡";
+        fbTitle.textContent = "Nicht ganz – schau mal:";
+        fbTitle.className = "font-black text-lg sm:text-xl leading-tight text-rose-900";
+        fbSub.textContent = "Lies den ganzen Satz laut mit.";
+      }
+
+      // Farbiger Lösungssatz nach Genus
+      const gc = getArtColorClasses(item.art);
+      const tpl = formatSentenceTemplate(item, state.level);
+      const isStart = tpl.trim().startsWith("{ART}");
+      const artDisplay = isStart ? capitalize(correctArt) : correctArt;
+      let highlighted = "";
+      if (meta.hasAdj) {
+        highlighted = tpl
+          .replace("{ART} {ADJ} " + item.word, `<span class="px-2 py-0.5 rounded-lg ${gc.bg} ${gc.text}">${artDisplay} ${correctAdj} ${item.word}</span>`);
+      } else {
+        highlighted = tpl
+          .replace("{ART} {ADJ} " + item.word, `<span class="px-2 py-0.5 rounded-lg ${gc.bg} ${gc.text}">${artDisplay} ${item.word}</span>`);
+      }
+      document.getElementById("feedback-sentence").innerHTML = highlighted;
+
+      // Grammatik-Erklärung
+      const genus = getGenusLabel(item.art);
+      let ruleText = "";
+      if (state.level === 1) {
+        ruleText = `<strong>${genus}</strong> → <span class="${gc.text} font-extrabold">${item.art} ${item.word}</span>`;
+      } else if (state.level === 2) {
+        ruleText = `Bei <strong>der / die / das</strong> im Nominativ endet das Adjektiv immer auf <strong>-e</strong> → <span class="${gc.text} font-extrabold">${item.art} ${correctAdj} ${item.word}</span>.`;
+      } else if (state.level === 3) {
+        ruleText = `<strong>${genus}</strong> (${item.art} ${item.word}) → <span class="${gc.text} font-extrabold">${correctArt} ${item.word}</span>`;
+      } else {
+        ruleText = `<strong>${genus}</strong> (${item.art} ${item.word}) → <span class="${gc.text} font-extrabold">${correctArt} ${correctAdj} ${item.word}</span>`;
+      }
+      document.getElementById("feedback-rule").innerHTML = ruleText;
+
+      // Wortinfo
+      document.getElementById("feedback-meta").textContent =
+        `${item.art} ${item.word} · Plural: ${item.pl} · Lektion ${item.ref}`;
+
+      // Button-Text für letzte Frage anpassen
+      document.getElementById("btn-next").textContent =
+        state.index === state.queue.length - 1 ? "Auswertung anzeigen →" : "Weiter →";
+    }
+
+    // Nächste Frage oder Auswertung
+    function nextQuestion() {
+      if (state.index < state.queue.length - 1) {
+        state.index++;
+        renderQuestion();
+      } else {
+        renderSummary();
+      }
+    }
+
+    // Tipp anzeigen/verstecken
+    function toggleTip() {
+      const box = document.getElementById("tip-box");
+      if (!box.classList.contains("hidden")) {
+        box.classList.add("hidden");
+        return;
+      }
+      const item = state.queue[state.index];
+      if (state.level === 1 || state.level === 3) {
+        box.innerHTML = `💡 <strong>Plural im Buch:</strong> ${escapeHtml(item.pl)} <span class="opacity-75">(Lektion ${escapeHtml(item.ref)})</span>`;
+      } else if (state.level === 2) {
+        box.innerHTML = `💡 <strong>Regel:</strong> Nach <em>der / die / das</em> im Nominativ endet das Adjektiv <strong>immer auf -e</strong>.`;
+      } else {
+        box.innerHTML = `💡 <strong>Regel:</strong> <em>ein + -er</em> (der) · <em>eine + -e</em> (die) · <em>ein + -es</em> (das)`;
+      }
+      box.classList.remove("hidden");
+    }
+
+    // Web Speech API Vorlesen
+    function speakSentence() {
+      if (!("speechSynthesis" in window) || !state.currentCorrectSentence) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(state.currentCorrectSentence);
+        utter.lang = "de-DE";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Fallback: leise ignorieren, falls Browser blockiert
+      }
+    }
+
+    // Auswertung rendern
+    function renderSummary() {
+      const total = state.results.length;
+      const pct = total > 0 ? Math.round((state.score / total) * 100) : 0;
+      state.progress[state.level] = pct;
+
+      document.getElementById("summary-emoji").textContent = pct >= 90 ? "🏆" : pct >= 70 ? "🎉" : "💪";
+      document.getElementById("summary-title").textContent =
+        pct >= 90 ? "Fantastisch!" : pct >= 70 ? "Super gemacht!" : "Weiter so – Übung macht den Meister!";
+      document.getElementById("summary-subtitle").textContent =
+        `Stufe ${state.level} · ${LEVEL_META[state.level].title}`;
+      document.getElementById("summary-score").textContent = `${state.score}/${total}`;
+      document.getElementById("summary-percent").textContent = `${pct}%`;
+      document.getElementById("summary-streak").textContent = state.bestStreak;
+
+      const errors = state.results.filter((r) => !r.allOk);
+      document.getElementById("btn-retry-errors").classList.toggle("hidden", errors.length === 0);
+
+      document.getElementById("summary-list").innerHTML = state.results.map((r) => {
+        const gc = getArtColorClasses(r.item.art);
+        return `
+          <div class="py-3.5 flex items-start justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="text-sm sm:text-base font-extrabold text-slate-800">${escapeHtml(r.sentence)}</div>
+              <div class="text-xs font-semibold text-slate-500">Plural: ${escapeHtml(r.item.pl)} · Lektion ${escapeHtml(r.item.ref)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold ${gc.bg} ${gc.text}">${r.item.art}</span>
+              <span class="text-lg" title="${r.allOk ? "Richtig" : "Falsch"}">${r.allOk ? "✅" : "❌"}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      showView("view-summary");
+    }
+
+    // Wortliste-Modal rendern
+    function renderWordlistModal() {
+      const q = document.getElementById("wl-search").value.trim().toLowerCase();
+      const artFilter = state.wlArtFilter;
+      const rows = WORDS.filter((w) => {
+        if (artFilter !== "all" && w.art !== artFilter) return false;
+        if (!q) return true;
+        return (
+          w.word.toLowerCase().includes(q) ||
+          w.pl.toLowerCase().includes(q) ||
+          w.adj.toLowerCase().includes(q) ||
+          w.ref.toLowerCase().includes(q)
+        );
+      });
+
+      document.getElementById("wl-tbody").innerHTML = rows.length === 0
+        ? `<tr><td colspan="5" class="py-8 text-center text-slate-400 font-bold">Keine Wörter gefunden.</td></tr>`
+        : rows.map((w) => {
+            const gc = getArtColorClasses(w.art);
+            return `
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-2.5 pl-6 pr-2">
+                  <span class="inline-block px-2 py-0.5 rounded-lg text-xs font-extrabold ${gc.bg} ${gc.text}">${w.art}</span>
+                </td>
+                <td class="py-2.5 px-2 text-slate-900 font-bold">${escapeHtml(w.word)}</td>
+                <td class="py-2.5 px-2 text-slate-500 hidden sm:table-cell">${escapeHtml(w.pl)}</td>
+                <td class="py-2.5 px-2 text-slate-600">${escapeHtml(w.adj)}</td>
+                <td class="py-2.5 pl-2 pr-6 text-right text-xs text-slate-400 font-bold">${escapeHtml(w.ref)}</td>
+              </tr>
+            `;
+          }).join("");
+    }
+
+    // Modals öffnen / schließen
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+      if (id === "modal-wordlist") renderWordlistModal();
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    // Event Listener binden
+    document.querySelectorAll(".level-card").forEach((card) => {
+      card.addEventListener("click", () => startRound(Number(card.dataset.level)));
+    });
+
+    document.getElementById("btn-home").addEventListener("click", () => {
+      renderStart();
+      showView("view-start");
+    });
+    document.getElementById("btn-quit").addEventListener("click", () => {
+      renderStart();
+      showView("view-start");
+    });
+    document.getElementById("btn-tip").addEventListener("click", toggleTip);
+    document.getElementById("btn-check").addEventListener("click", evaluateAnswer);
+    document.getElementById("btn-next").addEventListener("click", nextQuestion);
+    document.getElementById("btn-speak").addEventListener("click", speakSentence);
+
+    document.getElementById("btn-play-again").addEventListener("click", () => startRound(state.level));
+    document.getElementById("btn-change-level").addEventListener("click", () => {
+      renderStart();
+      showView("view-start");
+    });
+    document.getElementById("btn-retry-errors").addEventListener("click", () => {
+      const errorItems = state.results.filter((r) => !r.allOk).map((r) => r.item);
+      if (errorItems.length > 0) startRound(state.level, shuffle(errorItems));
+    });
+
+    document.getElementById("btn-open-grammar").addEventListener("click", () => openModal("modal-grammar"));
+    document.getElementById("btn-open-wordlist").addEventListener("click", () => openModal("modal-wordlist"));
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    ["modal-grammar", "modal-wordlist"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // Wortliste Suche & Filter
+    document.getElementById("wl-search").addEventListener("input", renderWordlistModal);
+    document.querySelectorAll("#wl-filters button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.wlArtFilter = btn.dataset.wlArt;
+        document.querySelectorAll("#wl-filters button").forEach((b) => {
+          const active = b.dataset.wlArt === state.wlArtFilter;
+          const base = "px-3 py-2 rounded-xl text-xs font-extrabold btn-press ";
+          if (active) {
+            b.className = base + "bg-slate-900 text-white";
+          } else {
+            const color = b.dataset.wlArt === "der" ? "text-der" : b.dataset.wlArt === "die" ? "text-die" : b.dataset.wlArt === "das" ? "text-das" : "text-slate-700";
+            b.className = base + `bg-white border border-slate-200 ${color}`;
+          }
+        });
+        renderWordlistModal();
+      });
+    });
+
+    // Tastatursteuerung (1, 2, 3 für Artikel, Enter für Prüfen/Weiter)
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("modal-grammar").classList.contains("hidden") ||
+          !document.getElementById("modal-wordlist").classList.contains("hidden")) {
+        if (e.key === "Escape") {
+          closeModal("modal-grammar");
+          closeModal("modal-wordlist");
+        }
+        return;
+      }
+
+      if (document.getElementById("view-quiz").classList.contains("hidden")) return;
+
+      if (!state.answered) {
+        if (e.key === "1" || e.key === "2" || e.key === "3") {
+          const btns = Array.from(document.querySelectorAll(".art-btn"));
+          const idx = Number(e.key) - 1;
+          if (btns[idx]) btns[idx].click();
+        } else if (e.key === "Enter" && (state.level === 2 || state.level === 4)) {
+          if (state.selectedArt && state.selectedAdj) evaluateAnswer();
+        }
+      } else if (e.key === "Enter") {
+        nextQuestion();
+      }
+    });
+
+    // Initialisierung
+    renderStart();
+  </script>
+</body>
+</html>
